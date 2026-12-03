@@ -1,65 +1,45 @@
-Proyecto: Sistema de Gestión de Viajes para la empresa Líneas Unidas SERPEVASS-Miahuatecos
+# Líneas Unidas: sistema de gestión de viajes y boletos
 
-Descripción
+Sistema web para la empresa de transporte **Líneas Unidas SERPEVASS-Miahuatecos**, que da servicio de pasajeros en la región de Oaxaca. Organiza viajes, horarios y boletos, y permite a los clientes reservar en línea.
 
-Este proyecto es un sistema desarrollado en Spring Boot con una base de datos local en MySQL, que tiene como objetivo mejorar la gestión de viajes y boletos de la empresa Líneas Unidas SERPEVASS-Miahuatecos, dedicada al transporte de pasajeros  en la región de Oaxaca.
+> Proyecto en equipo desarrollado en el Instituto Tecnológico de Oaxaca. Repositorio original: [Gaby0-0/LineasUnidas](https://github.com/Gaby0-0/LineasUnidas).
 
-El sistema busca resolver problemas relacionados con la organización de viajes, la atención al cliente y la eficiencia del sistema de reservas, y mejorar la satisfacción de los usuarios.
+## Qué hace
 
-Objetivos del Proyecto
+- **Clientes:** se registran, inician sesión, consultan viajes y horarios, reservan boletos y editan sus datos.
+- **Empleados:** paneles para taquillero, checador y gerente, además de la gestión de empleados.
+- **Modelo del negocio:** rutas, viajes, horarios, unidades (Urvans), conductores y boletos, con su lógica en servicios de Spring.
+- Páginas públicas de inicio, nosotros y contacto.
 
-- Implementar control de cancelaciones y aplicar la política mínima de 2 horas antes del viaje.
+Objetivos planteados para el proyecto: control de cancelaciones con política de 2 horas antes del viaje, validación de boletos sin duplicados y registro de conductores y unidades.
 
-- Mejorar la asignación y validación de boletos, evitando duplicidades.
+## Stack
 
-- Mantener un registro del conductores y urvans.
+- **Backend:** Java 21, Spring Boot 3.5 (Web, Data JPA, Security)
+- **Frontend:** Thymeleaf, HTML, CSS y JavaScript
+- **Base de datos:** MySQL (el esquema se crea con `src/main/resources/scripts/lineas_unidas.sql`)
+- **Build:** Maven
 
-- Mejorar la interfaz de usuario, agregando funcionalidades de “Reservar” y “Cancelar”.
+## Mis aportaciones
 
-- Proporcionar información clara y actualizada de viajes y horarios.
+- **Capa de datos y negocio:** repositorios y servicios de rutas, viajes, horarios, Urvans, conductores, checadores, taquilleros, gerentes, usuarios y boletos.
+- **Reservas:** flujo para que el cliente reserve boletos (controlador, servicio, consultas y la vista del usuario), con ajustes al modelo de `Boleto`, `Viaje` y `HorarioViaje` y al script SQL.
+- **Perfil del cliente:** edición de los datos del cliente desde su cuenta.
+- **Interfaz de empleados:** vista para la gestión de empleados.
 
+## Cómo correrlo
 
-Tecnologías Utilizadas
+Requisitos: Java 21 y MySQL corriendo en `localhost:3306`.
 
-- Backend: Spring Boot
+1. Ajusta usuario y contraseña de MySQL en `src/main/resources/application.properties`. La base `lineas_unidas` se crea sola al arrancar.
+2. Ejecuta:
 
-- Base de datos: MySQL
+```bash
+./mvnw spring-boot:run
+```
 
-- Frontend: Thymeleaf, HTML, CSS, JavaScript
+3. Abre `http://localhost:8080`.
 
-- Control de versiones: Git / GitHub
+## Equipo
 
-
-
-Instalación y Configuración
-
-1. Clonar el repositorio:
-git clone https://github.com/Gaby0-0/LineasUnidas.git
-
-2. Configurar la base de datos MySQL local y crear un esquema llamado lineas_unidas.
-
-3. Configurar el archivo application.properties con las credenciales de MySQL, las siguientes propiedades:
-spring.datasource.url=jdbc:mysql://localhost:3306/lineas_unidas?useSSL=false&serverTimezone=UTC
-spring.datasource.username=root
-spring.datasource.password=contraseña_propia
-spring.jpa.hibernate.ddl-auto=update
-
-4. Ejecutar la aplicación desde el IDE de preferencia o con:
-mvn spring-boot:run
-
-5. Acceder al sistema desde:
-http://localhost:8080
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Gabriela Martínez ([@Gaby0-0](https://github.com/Gaby0-0)), Magali Carranza ([@MagaliCarranza](https://github.com/MagaliCarranza)), Yamile Crisantos ([@Yamile-Crisantos](https://github.com/Yamile-Crisantos)) e Itzel Ortiz ([@ItzelOrtix](https://github.com/ItzelOrtix)).
